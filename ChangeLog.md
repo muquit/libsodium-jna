@@ -1,4 +1,5 @@
 # Table Of Contents
+- [Unreleased (Dec-21-2026)](#unreleased-dec-21-2026)
 - [v1.0.6](#v106)
 - [v1.0.5](#v105)
   - [Update (Feb-02-2026)](#update-feb-02-2026)
@@ -7,6 +8,16 @@
 - [v1.0.3](#v103)
 - [v1.0.2](#v102)
 - [v1.0.1](#v101)
+
+# Unreleased (Dec-21-2026)
+
+These changes are in the source only, they are not in Maven Central.
+
+* Added `cryptoScalarMult()` (X25519, libsodium `crypto_scalarmult`) to compute
+  a shared secret from your private key and the other party's public key. Pass
+  the result through a KDF before using it as a key.
+* Updated JNA to 5.14.0 in `pom.xml`, to match `build.gradle`.
+* Tested with libsodium 1.0.23 on macOS with JDK 21.
 
 # v1.0.6
 

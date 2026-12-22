@@ -182,6 +182,43 @@ public class TestSodiumLibrary
 	    assertEquals(hex,hexPublicKey);
 	}
 	
+	/** RFC 7748 section 6.1 test vectors */
+	@Test
+	public void testCryptoScalarMultRfc7748() throws SodiumLibraryException
+	{
+	    byte[] aliceSk = SodiumUtils.hex2Binary("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a");
+	    byte[] alicePk = SodiumUtils.hex2Binary("8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a");
+	    byte[] bobSk   = SodiumUtils.hex2Binary("5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb");
+	    byte[] bobPk   = SodiumUtils.hex2Binary("de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f");
+	    String expected = "4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742";
+
+	    assertEquals(expected, SodiumUtils.binary2Hex(SodiumLibrary.cryptoScalarMult(aliceSk, bobPk)));
+	    assertEquals(expected, SodiumUtils.binary2Hex(SodiumLibrary.cryptoScalarMult(bobSk, alicePk)));
+	}
+
+	@Test
+	public void testCryptoScalarMultAgreement() throws SodiumLibraryException
+	{
+	    SodiumKeyPair a = SodiumLibrary.cryptoBoxKeyPair();
+	    SodiumKeyPair b = SodiumLibrary.cryptoBoxKeyPair();
+	    assertArrayEquals(SodiumLibrary.cryptoScalarMult(a.getPrivateKey(), b.getPublicKey()),
+	                      SodiumLibrary.cryptoScalarMult(b.getPrivateKey(), a.getPublicKey()));
+	}
+
+	@Test(expected = SodiumLibraryException.class)
+	public void testCryptoScalarMultRejectsLowOrderPoint() throws SodiumLibraryException
+	{
+	    SodiumKeyPair a = SodiumLibrary.cryptoBoxKeyPair();
+	    SodiumLibrary.cryptoScalarMult(a.getPrivateKey(), new byte[32]); // all-zero point
+	}
+
+	@Test(expected = SodiumLibraryException.class)
+	public void testCryptoScalarMultRejectsBadLength() throws SodiumLibraryException
+	{
+	    SodiumKeyPair a = SodiumLibrary.cryptoBoxKeyPair();
+	    SodiumLibrary.cryptoScalarMult(a.getPrivateKey(), new byte[16]);
+	}
+
 	@Test
 	public void testCryptoSecretBoxEasy() throws SodiumLibraryException
 	{

@@ -17,7 +17,7 @@ INFO] ---------------< com.muquit.libsodiumjna:libsodium-jna >----------------
 [INFO]
 [INFO] --- dependency:3.7.0:tree (default-cli) @ libsodium-jna ---
 [INFO] com.muquit.libsodiumjna:libsodium-jna:jar:1.0.6
-[INFO] +- net.java.dev.jna:jna:jar:5.13.0:compile
+[INFO] +- net.java.dev.jna:jna:jar:5.14.0:compile
 [INFO] +- org.slf4j:slf4j-api:jar:1.7.36:compile
 [INFO] +- org.slf4j:slf4j-reload4j:jar:1.7.36:test
 [INFO] |  \- ch.qos.reload4j:reload4j:jar:1.2.19:test

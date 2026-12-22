@@ -1037,6 +1037,41 @@ public class SodiumLibrary
         return publicKey;
     }
     
+    /**
+     * X25519 Diffie-Hellman: compute the shared secret from our private key and
+     * the other party's public key (libsodium crypto_scalarmult).
+     * <p>
+     * The raw output is not uniformly random. Pass it through a KDF (e.g.
+     * {@link #cryptoGenerichash(byte[], int)}) together with both public keys
+     * before using it as a key.
+     *
+     * @param privateKey our private key (32 bytes)
+     * @param publicKey the other party's public key (32 bytes)
+     * @throws SodiumLibraryException if the key lengths are wrong or the
+     * result is all zeros (low order point)
+     * @return the 32 byte shared secret
+     */
+    public static byte[] cryptoScalarMult(byte[] privateKey, byte[] publicKey) throws SodiumLibraryException
+    {
+        if (privateKey == null || privateKey.length != sodium().crypto_box_secretkeybytes().intValue())
+        {
+            throw new SodiumLibraryException("cryptoScalarMult: private key must be "
+                + sodium().crypto_box_secretkeybytes().intValue() + " bytes");
+        }
+        if (publicKey == null || publicKey.length != sodium().crypto_box_publickeybytes().intValue())
+        {
+            throw new SodiumLibraryException("cryptoScalarMult: public key must be "
+                + sodium().crypto_box_publickeybytes().intValue() + " bytes");
+        }
+        byte[] shared = new byte[sodium().crypto_box_publickeybytes().intValue()];
+        int rc = sodium().crypto_scalarmult(shared, privateKey, publicKey);
+        if (rc != 0)
+        {
+            throw new SodiumLibraryException("libsodium crypto_scalarmult() failed, returned " + rc + ", expected 0");
+        }
+        return shared;
+    }
+
     public static NativeLong cryptoBoxNonceBytes()
     {
         return sodium().crypto_box_noncebytes();

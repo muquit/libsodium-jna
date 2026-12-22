@@ -65,7 +65,7 @@ Generated javadocs are available at: [https://muquit.github.io/libsodium-jna/](h
 
 In theory it should work on any platform where native libsodium library works and JVM 1.7+ is available.
 
-The implementation is tested on the following platforms with libsodium v1.0.15 - v1.0.22 with JVM 1.7 to 21.
+The implementation is tested on the following platforms with libsodium v1.0.15 - v1.0.23 with JVM 1.7 to 21.
 
 Note: **Apple Silicon (M-series):** Use JDK 17 or later (native arm64 build); Older JDK runs under Rosetta 2 and fails to load the native arm64 libsodium library.
 
@@ -94,6 +94,7 @@ non-maven project.
 # Version 1.0.6
 The current version of libsodium-jna is 1.0.6 (released on Jun-29-2026), works with [libsodium](https://libsodium.org)
 
+* 1.0.23
 * 1.0.22
 * 1.0.21
 * 1.0.20
@@ -108,13 +109,13 @@ Please look at [ChangeLog](ChangeLog.md) for what is changed in the current vers
 # How to use
 ## Install native libsodium C library first
 * Compile and Install libsodium. It is a requirement.
-  * Download [libsodium-1.0.22.tar.gz](https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz)
+  * Download [libsodium-1.0.23.tar.gz](https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz)
   * make sure ```pkg-config``` is installed
   
 Follow the instructions on [libsodium doc](https://download.libsodium.org/doc/) page on how to compile and install. I do the following on Linux and Mac OS X:
 ```
-  tar -xf libsodium-1.0.22.tar.gz
-  cd libsodium-1.0.22
+  tar -xf libsodium-1.0.23.tar.gz
+  cd libsodium-1.0.23
   ./configure
   make && make check
   sudo make install
@@ -234,6 +235,7 @@ The following APIs are implemented at this time.
 |-----------------------|--------------|-----------|
 |[```crypto_box_keypair()```](https://download.libsodium.org/doc/public-key_cryptography/authenticated_encryption.html)|[```public static SodiumKeyPair cryptoBoxKeyPair()```](#generate-key-pair)|Randomly generate a private key and a corresponding public key |
 |```crypto_scalarmult_base()```|```public static byte[] cryptoPublicKey(byte[] privateKey)```|Compute public key given a private key|
+|```crypto_scalarmult()```|```public static byte[] cryptoScalarMult(byte[] privateKey, byte[] publicKey)```|X25519 shared secret from your private key and the other party's public key. Pass it through a KDF before using it as a key (see NOTE below)|
 |```crypto_box_easy()```|```public static byte[] cryptoBoxEasy(byte[] message, byte[] nonce, byte[] publicKey, byte[] privateKey)```|Encrypts a message with a recipient's public key, sender's private key and a nonce|
 |```crypto_box_open_easy()```|```public static byte[] cryptoBoxOpenEasy(byte[] cipherText, byte[]nonce, byte[] publicKey, byte[] privateKey)```|Verifies and decrypts an encrypted message produced by ```cryptoBoxEasy()```|
 |```crypto_box_seal()```|```public static byte[] cryptoBoxSeal(byte[] message, byte[] recipientPublicKey)```|Encrypts a message for a recipient with recipient's public key|
@@ -244,6 +246,8 @@ The following APIs are implemented at this time.
 |```crypto_box_secretkeybytes()```|```public static NativeLong crytoBoxSecretKeyBytes()```|Length of private key. The API will be changed to reutrn int in next version|
 |```crypto_box_macbytes()```|```public static NativeLong cryptoBoxMacBytes()```|Length of mac. The API will be changed to reutrn int in next version|
 |```crypto_box_sealbytes()```|```public static NativeLong cryptoBoxSealBytes()```|Length of seal. The API will be changed to reutrn int in next version|
+
+**NOTE:** `cryptoScalarMult()` is not in v1.0.6 in Maven Central. It is only available if you build from source.
 
 
 ## Password hashing, Key generation
@@ -851,7 +855,7 @@ INFO] ---------------< com.muquit.libsodiumjna:libsodium-jna >----------------
 [INFO]
 [INFO] --- dependency:3.7.0:tree (default-cli) @ libsodium-jna ---
 [INFO] com.muquit.libsodiumjna:libsodium-jna:jar:1.0.6
-[INFO] +- net.java.dev.jna:jna:jar:5.13.0:compile
+[INFO] +- net.java.dev.jna:jna:jar:5.14.0:compile
 [INFO] +- org.slf4j:slf4j-api:jar:1.7.36:compile
 [INFO] +- org.slf4j:slf4j-reload4j:jar:1.7.36:test
 [INFO] |  \- ch.qos.reload4j:reload4j:jar:1.2.19:test
@@ -894,4 +898,4 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ---
-<sub>TOC/glossary expansion by https://github.com/muquit/markdown-toc-go v1.0.6 on Sep-27-2026</sub>
+<sub>TOC/glossary expansion by https://github.com/muquit/markdown-toc-go v1.0.6 on Dec-21-2026</sub>

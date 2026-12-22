@@ -6,8 +6,8 @@
   
 Follow the instructions on @LIBSODIUM_DOC@ page on how to compile and install. I do the following on Linux and Mac OS X:
 ```
-  tar -xf libsodium-1.0.22.tar.gz
-  cd libsodium-1.0.22
+  tar -xf libsodium-1.0.23.tar.gz
+  cd libsodium-1.0.23
   ./configure
   make && make check
   sudo make install
